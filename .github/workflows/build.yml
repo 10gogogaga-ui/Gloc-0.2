@@ -11,6 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Get Locus engine and library (MIT)
+        run: |
+          git clone --depth 1 --branch v1.0.3 https://github.com/ChrisMack32/Locus.git /tmp/locus
+          mkdir -p Locus/Engine Vendor
+          cp /tmp/locus/Locus/Engine/PairOnDeviceService.swift Locus/Engine/
+          cp /tmp/locus/Locus/Engine/PairableHostAdvertiser.swift Locus/Engine/
+          cp /tmp/locus/Locus/Engine/PairingStore.swift Locus/Engine/
+          cp /tmp/locus/Locus/Engine/SilentAudioKeepAlive.swift Locus/Engine/
+          cp -R /tmp/locus/Vendor/idevice Vendor/
+          cp /tmp/locus/LICENSE LICENSE-Locus
+          ls -la Vendor/idevice Locus/Engine
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
